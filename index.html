@@ -526,6 +526,9 @@ footer a{color:var(--band-fg)}
     wall.appendChild(d);
   }
   // Real names appear only once at least 5 have joined, so nobody stands alone. Until then: one row of samples.
+  // Always shown alphabetically by last name (the last word before the first comma).
+  function lastFirst(n){var p=String(n[0]).split(',')[0].trim().split(/\s+/);return (p[p.length-1]+' '+p.join(' ')).toLowerCase();}
+  real.sort(function(a,b){return lastFirst(a).localeCompare(lastFirst(b));});
   if(real.length>=5){
     real.forEach(function(n){card(n,'');});
     var nt=document.getElementById('amb-notice');if(nt)nt.style.display='none';
