@@ -520,8 +520,8 @@ footer a{color:var(--band-fg)}
     d.querySelector('span').textContent=n[1];
     wall.appendChild(d);
   }
-  // Real names appear only once at least 4 have joined, so nobody stands alone. Until then: one row of samples.
-  if(real.length>=4){
+  // Real names appear only once at least 5 have joined, so nobody stands alone. Until then: one row of samples.
+  if(real.length>=5){
     real.forEach(function(n){card(n,'');});
     var nt=document.getElementById('amb-notice');if(nt)nt.style.display='none';
   } else {
