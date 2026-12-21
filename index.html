@@ -516,7 +516,7 @@ footer a{color:var(--band-fg)}
   var nameFix={"Paul Bradford, PA-C":"Paul Bradford, MMS, PA-C"};
   real=real.map(function(r){return [nameFix[r[0]]||r[0],r[1]];});
   // Headshots, keyed by the name before the first comma. Files live in img/amb/.
-  var photos={"Susan McDiarmid":"img/amb/susan-mcdiarmid.jpg","Jennifer Anderson":"img/amb/jennifer-anderson.jpg","Paul Bradford":"img/amb/paul-bradford.jpg","Amy E. Baker":"img/amb/amy-baker.jpg","Lauren Sloane Lasker":"img/amb/lauren-lasker.jpg","Nisreen Jahshan":"img/amb/nisreen-jahshan.jpg"}; // AMBASSADOR_PHOTOS
+  var photos={"Susan McDiarmid":"img/amb/susan-mcdiarmid.jpg","Jennifer Anderson":"img/amb/jennifer-anderson.jpg","Paul Bradford":"img/amb/paul-bradford.jpg","Amy E. Baker":"img/amb/amy-baker.jpg","Lauren Sloane Lasker":"img/amb/lauren-lasker.jpg","Nisreen Jahshan":"img/amb/nisreen-jahshan.jpg","Kevin Eitel":"img/amb/kevin-eitel.jpg"}; // AMBASSADOR_PHOTOS
   var wall=document.getElementById('wall');
   function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function card(n,cls){
