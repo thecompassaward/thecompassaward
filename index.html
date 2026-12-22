@@ -16,7 +16,13 @@
 <meta property="og:description" content="The ComPAss Award™ is a patient-nominated recognition program for PAs (physician assistants and physician associates), run by hospitals and practices and created by practicing PAs.">
 <meta property="og:image" content="https://thecompassaward.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.urg{margin-top:6px;max-width:560px;background:rgba(255,255,255,.06);border:1px solid rgba(217,164,65,.45);border-radius:14px;padding:18px 20px}
+.unum{margin:0;font-size:19px;color:var(--band-fg)} .unum b{color:var(--brass-hi);font-size:24px}
+.ubar{margin-top:12px;height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.ubar span{display:block;height:100%;background:linear-gradient(90deg,#B07A1E,#E0AE4E);border-radius:99px}
+.umo{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.faces{display:flex} .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #2F3D4C;margin-left:-10px} .faces img:first-child{margin-left:0}
+</style>
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -413,6 +419,12 @@ footer a{color:var(--band-fg)}
       <p class="eyebrow" style="color:var(--brass-hi)">An invitation for PAs · 50 spots in our first class</p>
       <h1>Become a National Ambassador of the ComPAss Award<span class="tm">™</span></h1>
       <p class="lead muted">Help launch the first national, patient-nominated award program for PAs.</p>
+      <div class="urg">
+        <p class="unum"><b id="urgN">13</b> of 50 founding spots filled</p>
+        <div class="ubar"><span id="urgBar" style="width:26%"></span></div>
+        <div class="umo" id="urgMo" style="display:none"><div class="faces" id="urgFaces"></div><p class="unum"><b id="urgMoN"></b> joined in the past week</p></div>
+      </div>
+      <p style="margin:4px 0 0"><a class="btn btn-brass" href="https://tally.so/r/rDBZvL" data-goatcounter-click="ambassador-signup-hero" data-goatcounter-title="Ambassador sign-up (hero)" target="_blank" rel="noopener">Join as a National Ambassador</a></p>
     </div>
   </section>
   <section style="padding-block:48px">
@@ -510,13 +522,13 @@ footer a{color:var(--band-fg)}
 (function(){
   // Placeholder ambassador wall: sample names only, replaced with real, consenting ambassadors before launch.
   var names=[["PA-C", "Emergency medicine"], ["PA-C", "Orthopedics"], ["PA-C", "Cardiology"], ["PA-C", "Primary care"], ["PA-C", "Hospital medicine"], ["PA-C", "Pediatrics"], ["PA-C", "Urgent care"], ["PA-C", "Dermatology"], ["PA-C", "Critical care"], ["PA-C", "Oncology"], ["PA-C", "Surgery"], ["PA-C", "Psychiatry"], ["PA-C", "Neurology"], ["PA-C", "Family medicine"], ["PA-C", "Cardiothoracic surgery"], ["PA-C", "Women's health"], ["PA-C", "Emergency medicine"], ["PA-C", "Pediatric surgery"], ["PA-C", "Gastroenterology"], ["PA-C", "Hospital medicine"], ["PA-C", "Orthopedics"], ["PA-C", "Endocrinology"], ["PA-C", "Urology"], ["PA-C", "Primary care"], ["PA-C", "Anesthesiology"], ["PA-C", "Neonatology"], ["PA-C", "Pulmonology"], ["PA-C", "Infectious disease"], ["PA-C", "Trauma surgery"], ["PA-C", "Pediatrics"], ["PA-C", "Nephrology"], ["PA-C", "Rheumatology"], ["PA-C", "Interventional radiology"], ["PA-C", "Palliative care"], ["PA-C", "Emergency medicine"], ["PA-C", "Neurosurgery"], ["PA-C", "Occupational medicine"], ["PA-C", "Urgent care"], ["PA-C", "Hospital medicine"], ["PA-C", "ENT"], ["PA-C", "Sports medicine"], ["PA-C", "Family medicine"], ["PA-C", "Cardiology"], ["PA-C", "Pediatric oncology"], ["PA-C", "Orthopedics"], ["PA-C", "Behavioral health"], ["PA-C", "Critical care"], ["PA-C", "Dermatology"], ["PA-C", "Hematology"], ["PA-C", "Plastic surgery"]];
-  // REAL National Ambassadors: [name with credentials, specialty], oldest sign-up first. Only people who gave permission.
-  var real=[["Kimberly Stabingas, DMSc, MHPE, MS, PA-C","Primary Care"],["Susan McDiarmid, EdD, MS, PA-C","Addiction Medicine"],["Jennifer Anderson, PA-C","Hospital Medicine"],["Paul Bradford, MMS, PA-C","Orthopedics"],["Amy E. Baker, DMSc, PA-C","Primary Care"],["Lauren Sloane Lasker, MS, PA-C","Transplant Surgery"],["Nisreen Jahshan, MHS, PA-C","Hospital Medicine"],["Kevin Eitel, MSPAS, PA-C","Emergency Medicine"],["Analisa Ambrosi, MS, PA-C","Hospital Medicine"],["Mary Carcella Allias, EdD, MPAS, PA-C, DFAAPA","Primary Care"],["Matt Chappellie, MPAS, PA-C, ATC","Orthopedics"],["Gerald F. Smith, DMSc, MPH, PA-C","PA Education"],["Caitlin Spaulding, PA-C, MMS","Emergency Medicine"]]; // REAL_AMBASSADORS
+  // REAL National Ambassadors: [name with credentials, specialty, sign-up date YYYY-MM-DD (US Eastern)], oldest first. Only people who gave permission.
+  var real=[["Kimberly Stabingas, DMSc, MHPE, MS, PA-C","Primary Care","2026-11-13"],["Susan McDiarmid, EdD, MS, PA-C","Addiction Medicine","2026-11-25"],["Jennifer Anderson, PA-C","Hospital Medicine","2026-12-18"],["Paul Bradford, MMS, PA-C","Orthopedics","2026-12-18"],["Amy E. Baker, DMSc, PA-C","Primary Care","2026-12-18"],["Lauren Sloane Lasker, MS, PA-C","Transplant Surgery","2026-12-20"],["Nisreen Jahshan, MHS, PA-C","Hospital Medicine","2026-12-20"],["Kevin Eitel, MSPAS, PA-C","Emergency Medicine","2026-12-20"],["Analisa Ambrosi, MS, PA-C","Hospital Medicine","2026-12-21"],["Mary Carcella Allias, EdD, MPAS, PA-C, DFAAPA","Primary Care","2026-12-21"],["Matt Chappellie, MPAS, PA-C, ATC","Orthopedics","2026-12-21"],["Gerald F. Smith, DMSc, MPH, PA-C","PA Education","2026-12-22"],["Caitlin Spaulding, PA-C, MMS","Emergency Medicine","2026-12-22"]]; // REAL_AMBASSADORS
   // Display-name corrections the sign-up form can't fix (kept separate so the automatic update never undoes them).
   var nameFix={"Paul Bradford, PA-C":"Paul Bradford, MMS, PA-C"};
   // Specialty corrections (e.g. to keep employer names off the site), keyed by the name before the first comma.
   var specFix={"Caitlin Spaulding":"Emergency Medicine","Susan McDiarmid":"Addiction Medicine"};
-  real=real.map(function(r){var k=String(r[0]).split(',')[0].trim();return [nameFix[r[0]]||r[0],specFix[k]||r[1]];});
+  real=real.map(function(r){var k=String(r[0]).split(',')[0].trim();return [nameFix[r[0]]||r[0],specFix[k]||r[1],r[2]||''];});
   // Headshots, keyed by the name before the first comma. Files live in img/amb/.
   var photos={"Susan McDiarmid":"img/amb/susan-mcdiarmid.jpg","Jennifer Anderson":"img/amb/jennifer-anderson.jpg","Paul Bradford":"img/amb/paul-bradford.jpg","Amy E. Baker":"img/amb/amy-baker.jpg","Lauren Sloane Lasker":"img/amb/lauren-lasker.jpg","Nisreen Jahshan":"img/amb/nisreen-jahshan.jpg","Kevin Eitel":"img/amb/kevin-eitel.jpg","Analisa Ambrosi":"img/amb/analisa-ambrosi.jpg","Kimberly Stabingas":"img/amb/kimberly-stabingas.jpg","Mary Carcella Allias":"img/amb/mary-allias.jpg","Matt Chappellie":"img/amb/matt-chappellie.jpg","Gerald F. Smith":"img/amb/gerald-smith.jpg","Caitlin Spaulding":"img/amb/caitlin-spaulding.jpg"}; // AMBASSADOR_PHOTOS
   var wall=document.getElementById('wall');
@@ -535,6 +547,23 @@ footer a{color:var(--band-fg)}
   // Always shown alphabetically by last name (the last word before the first comma).
   function lastFirst(n){var p=String(n[0]).split(',')[0].trim().split(/\s+/);return (p[p.length-1]+' '+p.join(' ')).toLowerCase();}
   real.sort(function(a,b){return lastFirst(a).localeCompare(lastFirst(b));});
+  // Urgency box on the PA Ambassadors page: spots filled (live count) and recent momentum (only when 3+ joined in the past 7 days).
+  (function(){
+    var n=real.length, cap=50, el=document.getElementById('urgN'), bar=document.getElementById('urgBar');
+    if(el)el.textContent=n; if(bar)bar.style.width=Math.max(4,Math.min(100,Math.round(n/cap*100)))+'%';
+    var now=new Date(), wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
+    var recent=real.filter(function(r){if(!r[2])return false;var p=r[2].split('-');return new Date(+p[0],p[1]-1,+p[2])>=wk;});
+    var box=document.getElementById('urgMo');
+    if(box){
+      if(recent.length>=3){
+        document.getElementById('urgMoN').textContent=recent.length+' PAs';
+        var f=document.getElementById('urgFaces');
+        recent.slice().sort(function(a,b){return a[2]<b[2]?1:-1;}).filter(function(r){return photos[String(r[0]).split(',')[0].trim()];}).slice(0,6).forEach(function(r){
+          var im=document.createElement('img');im.alt='';im.src=photos[String(r[0]).split(',')[0].trim()];f.appendChild(im);});
+        box.style.display='';
+      } else box.style.display='none';
+    }
+  })();
   if(real.length>=5){
     real.forEach(function(n){card(n,'');});
     var nt=document.getElementById('amb-notice');if(nt)nt.style.display='none';
