@@ -422,7 +422,7 @@ footer a{color:var(--band-fg)}
       <div class="urg">
         <p class="unum"><b id="urgN">13</b> of 50 founding spots filled</p>
         <div class="ubar"><span id="urgBar" style="width:26%"></span></div>
-        <div class="umo" id="urgMo" style="display:none"><div class="faces" id="urgFaces"></div><p class="unum"><b id="urgMoN"></b> joined in the past week</p></div>
+        <div class="umo" id="urgMo" style="display:none"><div class="faces" id="urgFaces"></div><p class="unum"><b id="urgMoN"></b> joined in the past month</p></div>
       </div>
       <p style="margin:4px 0 0"><a class="btn btn-brass" href="https://tally.so/r/rDBZvL" data-goatcounter-click="ambassador-signup-hero" data-goatcounter-title="Ambassador sign-up (hero)" target="_blank" rel="noopener">Join as a National Ambassador</a></p>
     </div>
@@ -550,15 +550,15 @@ footer a{color:var(--band-fg)}
   // Always shown alphabetically by last name (the last word before the first comma).
   function lastFirst(n){var p=String(n[0]).split(',')[0].trim().split(/\s+/);return (p[p.length-1]+' '+p.join(' ')).toLowerCase();}
   real.sort(function(a,b){return lastFirst(a).localeCompare(lastFirst(b));});
-  // Urgency box on the PA Ambassadors page: spots filled (live count) and recent momentum (only when 3+ joined in the past 7 days).
+  // Urgency box on the PA Ambassadors page: spots filled (live count) and recent momentum (only when 5+ joined in the past 30 days).
   (function(){
     var n=real.length, cap=50, el=document.getElementById('urgN'), bar=document.getElementById('urgBar');
     if(el)el.textContent=n; if(bar)bar.style.width=Math.max(4,Math.min(100,Math.round(n/cap*100)))+'%';
-    var now=new Date(), wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
+    var now=new Date(), wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-29);
     var recent=real.filter(function(r){if(!r[2])return false;var p=r[2].split('-');return new Date(+p[0],p[1]-1,+p[2])>=wk;});
     var box=document.getElementById('urgMo');
     if(box){
-      if(recent.length>=3){
+      if(recent.length>=5){
         document.getElementById('urgMoN').textContent=recent.length+' PAs';
         var f=document.getElementById('urgFaces');
         recent.slice().sort(function(a,b){return a[2]<b[2]?1:-1;}).filter(function(r){return photos[String(r[0]).split(',')[0].trim()];}).slice(0,6).forEach(function(r){
