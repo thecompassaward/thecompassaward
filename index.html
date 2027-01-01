@@ -425,7 +425,7 @@ footer a{color:var(--band-fg)}
       <h1>Become a National Ambassador of the ComPAss Award<span class="tm">™</span></h1>
       <p class="lead muted">Help launch the first national, patient-nominated award program for PAs.</p>
       <div class="urg">
-        <p class="unum"><b id="urgN">13</b> of 50 founding spots filled</p>
+        <p class="unum" id="urgP"><b id="urgN">23</b> of 50 founding spots left</p>
         <div class="ubar"><span id="urgBar" style="width:26%"></span></div>
         <div class="umo" id="urgMo" style="display:none"><div class="faces" id="urgFaces"></div><p class="unum"><b id="urgMoN"></b> joined in the past month</p></div>
       </div>
@@ -558,10 +558,10 @@ footer a{color:var(--band-fg)}
   // Always shown alphabetically by last name (the last word before the first comma).
   function lastFirst(n){var p=String(n[0]).split(',')[0].trim().split(/\s+/);return (p[p.length-1]+' '+p.join(' ')).toLowerCase();}
   real.sort(function(a,b){return lastFirst(a).localeCompare(lastFirst(b));});
-  // Urgency box on the PA Ambassadors page: spots filled (live count) and recent momentum (only when 5+ joined in the past 30 days).
+  // Urgency box on the PA Ambassadors page: founding spots left (live count) and recent momentum (only when 5+ joined in the past 30 days).
   (function(){
     var n=real.length, cap=50, el=document.getElementById('urgN'), bar=document.getElementById('urgBar');
-    if(el)el.textContent=n; if(bar)bar.style.width=Math.max(4,Math.min(100,Math.round(n/cap*100)))+'%';
+    var left=Math.max(0,cap-n); if(el)el.textContent=left; if(left===0){var up=document.getElementById('urgP');if(up)up.innerHTML='All <b>50</b> founding spots filled';} if(bar)bar.style.width=Math.max(4,Math.min(100,Math.round(n/cap*100)))+'%';
     var now=new Date(), wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-29);
     var recent=real.filter(function(r){if(!r[2])return false;var p=r[2].split('-');return new Date(+p[0],p[1]-1,+p[2])>=wk;});
     var box=document.getElementById('urgMo');
