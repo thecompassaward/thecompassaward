@@ -20,7 +20,9 @@
 .unum{margin:0;font-size:19px;color:var(--band-fg)} .unum b{color:var(--brass-hi);font-size:24px}
 .ubar{margin-top:12px;height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
 .ubar span{display:block;height:100%;background:linear-gradient(90deg,#B07A1E,#E0AE4E);border-radius:99px}
-.umo{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.umo{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:nowrap}
+.umo .unum{flex:1;min-width:0;line-height:1.3}
+@media (max-width:560px){.faces img:nth-child(n+5){display:none}.umo .unum{font-size:17px}.umo .unum b{font-size:21px}}
 .faces{display:flex} .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #2F3D4C;margin-left:-10px} .faces img:first-child{margin-left:0}
 .ust{margin:12px 0 0;font-size:16px;color:var(--band-fg)} .ust b{color:var(--brass-hi)}
 .usmap{background:#2F3D4C;border:1px solid #2F3D4C;border-radius:14px;padding:18px 20px;max-width:560px}
@@ -427,7 +429,7 @@ footer a{color:var(--band-fg)}
       <div class="urg">
         <p class="unum" id="urgP"><b id="urgN">23</b> of 50 founding spots left</p>
         <div class="ubar"><span id="urgBar" style="width:26%"></span></div>
-        <div class="umo" id="urgMo" style="display:none"><div class="faces" id="urgFaces"></div><p class="unum"><b id="urgMoN"></b> joined in the past month</p></div>
+        <div class="umo" id="urgMo" style="display:none"><div class="faces" id="urgFaces"></div><p class="unum"><b id="urgMoN"></b> joined since the November 2026 launch</p></div>
       </div>
       <p style="margin:4px 0 0"><a class="btn btn-brass" href="https://tally.so/r/rDBZvL" data-goatcounter-click="ambassador-signup-hero" data-goatcounter-title="Ambassador sign-up (hero)" target="_blank" rel="noopener">Join as a National Ambassador</a></p>
     </div>
@@ -558,21 +560,17 @@ footer a{color:var(--band-fg)}
   // Always shown alphabetically by last name (the last word before the first comma).
   function lastFirst(n){var p=String(n[0]).split(',')[0].trim().split(/\s+/);return (p[p.length-1]+' '+p.join(' ')).toLowerCase();}
   real.sort(function(a,b){return lastFirst(a).localeCompare(lastFirst(b));});
-  // Urgency box on the PA Ambassadors page: founding spots left (live count) and recent momentum (only when 5+ joined in the past 30 days).
+  // Urgency box on the PA Ambassadors page: founding spots left (live count) and total joined since launch, with the 6 newest faces.
   (function(){
     var n=real.length, cap=50, el=document.getElementById('urgN'), bar=document.getElementById('urgBar');
     var left=Math.max(0,cap-n); if(el)el.textContent=left; if(left===0){var up=document.getElementById('urgP');if(up)up.innerHTML='All <b>50</b> founding spots filled';} if(bar)bar.style.width=Math.max(4,Math.min(100,Math.round(n/cap*100)))+'%';
-    var now=new Date(), wk=new Date(now.getFullYear(),now.getMonth(),now.getDate()-29);
-    var recent=real.filter(function(r){if(!r[2])return false;var p=r[2].split('-');return new Date(+p[0],p[1]-1,+p[2])>=wk;});
     var box=document.getElementById('urgMo');
-    if(box){
-      if(recent.length>=5){
-        document.getElementById('urgMoN').textContent=recent.length+' PAs';
-        var f=document.getElementById('urgFaces');
-        recent.slice().sort(function(a,b){return a[2]<b[2]?1:-1;}).filter(function(r){return photos[String(r[0]).split(',')[0].trim()];}).slice(0,6).forEach(function(r){
-          var im=document.createElement('img');im.alt='';im.src=photos[String(r[0]).split(',')[0].trim()];f.appendChild(im);});
-        box.style.display='';
-      } else box.style.display='none';
+    if(box&&n>0){
+      document.getElementById('urgMoN').textContent=n+' PA'+(n===1?'':'s');
+      var f=document.getElementById('urgFaces');
+      real.slice().sort(function(a,b){return (a[2]||'')<(b[2]||'')?1:-1;}).filter(function(r){return photos[String(r[0]).split(',')[0].trim()];}).slice(0,6).forEach(function(r){
+        var im=document.createElement('img');im.alt='';im.src=photos[String(r[0]).split(',')[0].trim()];f.appendChild(im);});
+      box.style.display='';
     }
   })();
   // State count and map (from ambStates only).
